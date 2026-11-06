@@ -96,14 +96,14 @@
         if (cnKeys[Model.pointKey(w)]) e.rt = 0; else e.mt = 1;
       }
     });
+    // The neighbors outside the block do not count toward the framing: the cell keeps its size
+    // on screen when Coordination is switched on or off.
     if (cn) {
-      var ot = anim.cells[orig.key].t;
       [cn.center].concat(cn.list).forEach(function (n, i) {
         var rel = [n.w[0] - orig.base[0], n.w[1] - orig.base[1], n.w[2] - orig.base[2]];
         var e = anim.cn[n.key];
         if (!e) e = anim.cn[n.key] = { r: 0, m: 0 };
         e.ref = { rel: rel, site: n.site, layer: n.layer, center: i === 0 }; e.rt = p.r; e.mt = 0;
-        R = Math.max(R, Math.hypot(ot[0] + rel[0], ot[1] + rel[1], ot[2] + rel[2]));
       });
       anim.cnCount = cn.list.length;
     }
@@ -118,7 +118,7 @@
       e.ref = b; e.rt = Math.min(0.045, 0.3 * p.r); e.mt = 0;
     });
     // Frame the farthest cell corner plus room for a whole outer atom at touching size. The room
-    // depends only on the lattice, so clipping and the atom size slider never re-zoom the view.
+    // depends only on the lattice, so clipping, the atom size slider and Coordination never re-zoom the view.
     anim.fitTarget = (R + L.r * 0.7) * 1.05;
   }
 
